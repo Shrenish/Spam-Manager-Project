@@ -1,0 +1,36 @@
+#!/bin/bash
+set -ex
+
+if [ "$1" == "clean" ]
+then
+    rm -rf build .cache dist .coverage smp.egg-info
+    mysql -e 'drop database if exists smp_test'
+    git reset --hard HEAD
+else
+    sudo apt-get update -qq
+
+    if [ `python -c 'import sys; print(sys.version_info[0])'` = '3' ]
+    then
+        sudo apt-get install -y python3-dev
+    else
+        pip install mock
+        sudo apt-get install -y python-dev
+    fi
+
+    mysql --version | grep -qi maria && sudo apt-get install -y libmariadb-dev-compat libmariadb-dev
+    mysql --version | grep -qi maria || sudo apt-get install -y libmysqlclient-dev
+
+    sudo apt-get install -y build-essential
+
+    python -m pip install pytest pytest-cov python-coveralls
+    python -m pip install -r requirements.txt
+    python -m pip install .
+    mysql -e 'create database if not exists smp_test'
+
+
+    if [ "$1" != "prepare" ]
+    then
+        py.test tests/unit/ --cov smp --cov-report term-missing
+        py.test tests/functional/
+    fi
+fi

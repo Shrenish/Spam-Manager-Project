@@ -1,0 +1,9 @@
+*.pyc
+/build/
+/dist/
+/docs/.build/
+/smp.egg-info/
+/.project
+/.pydevproject
+/.idea
+/.settings

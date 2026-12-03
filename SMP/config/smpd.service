@@ -1,0 +1,18 @@
+[Unit]
+Description=smpd-daemon
+
+[Service]
+Type=simple
+WorkingDirectory=/run/smp
+Environment=PATH=/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+ExecCondition=test -x /home/smp/env/bin/smpd
+PIDFile=/home/smp/.smp/smpd.pid
+User=smp
+ExecStart=start-stop-daemon --start --pidfile /home/smp/.smp/smpd.pid \
+       -c smp --startas /home/smp/env/bin/smpd -- -e mysql --homedir=/home/smp/.smp/ \
+        --detach /home/smp/smpd.err
+ExecReload=start-stop-daemon --stop -c smp --pidfile /home/smp/.smp/smpd.pid --signal USR1 
+ExecStop=start-stop-daemon --stop -c smp --pidfile /home/smp/.smp/smpd.pid
+
+[Install]
+WantedBy=multi-user.target

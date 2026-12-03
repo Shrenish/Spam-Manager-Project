@@ -1,0 +1,10 @@
+include COPYING
+include INSTALL
+include THANKS
+include requirements.txt
+include config/*
+include smp/*
+include smp/engines/*
+include smp/hacks/*
+include scripts/*
+

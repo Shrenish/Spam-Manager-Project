@@ -1,0 +1,4 @@
+flask==1.1.2
+flask-wtf==0.14.3
+raven==6.10.0
+smp==1.0.0
